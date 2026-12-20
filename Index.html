@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SASUKE7_MODZ</title>
+  <style>
+    :root {
+      --bg: #07060d;
+      --card: #100d1c;
+      --panel: #151026;
+      --border: #2c1e4f;
+      --purple: #9b4dff;
+      --cyan: #00f0ff;
+      --red: #ff2e55;
+      --green: #22e584;
+      --text: #f4f1ff;
+      --muted: #9e94be;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #20113d, var(--bg) 68%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px;
+    }
+    .app {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    h1 { font-size: 1.2rem; color: var(--cyan); letter-spacing: 0.4px; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--red);
+      color: #ff9ab0;
+      background: #24101b;
+      white-space: nowrap;
+    }
+    .badge.ok {
+      border-color: var(--green);
+      color: var(--green);
+      background: #0d261b;
+    }
+    .sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
+    .section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0c0916;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .row input { flex: 1 1 200px; }
+    button {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-main {
+      width: 100%;
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+      color: #07060d;
+      margin-top: 10px;
+    }
+    .btn-sec { background: #241942; color: var(--text); border: 1px solid #3f2c70; }
+    .btn-copy { background: #102a36; color: var(--cyan); border: 1px solid #1d5770; width: 100%; margin-top: 10px; }
+    .status { font-size: 0.8rem; margin-top: 8px; color: var(--green); }
+    .status.err { color: var(--red); }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: #0c0916;
+      border: 1px solid #22173d;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .stat span { display: block; font-size: 0.74rem; color: var(--muted); }
+    .stat strong { font-size: 1.12rem; color: var(--cyan); }
+    .hist-list { max-height: 180px; overflow-y: auto; font-size: 0.8rem; }
+    .hist-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid #22173d;
+      color: #d8d1f0;
+    }
+    .hist-item:last-child { border-bottom: none; }
+    .muted { color: var(--muted); font-size: 0.8rem; }
+    .locked { opacity: 0.55; pointer-events: none; user-select: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="head">
+      <h1>𝐒𝐀𝐒𝐔𝐊𝐄𝟕_𝐌𝐎𝐃𝐙💀👾</h1>
+      <span class="badge" id="keyBadge">BLOQUEADA</span>
+    </div>
+    <p class="sub">Ingresa la key única para desbloquear el panel completo.</p>
+
+    <div class="section">
+      <label for="keyInput">Key única</label>
+      <div class="row">
+        <input id="keyInput" type="text" placeholder="Escribe la key..." autocomplete="off" />
+        <button class="btn-sec" id="unlockBtn" type="button">Desbloquear</button>
+      </div>
+      <div class="status err" id="keyStatus">Panel bloqueado. Escribe la key correcta.</div>
+    </div>
+
+    <div id="appBody" class="locked">
+      <div class="section">
+        <label for="device">Selecciona tu teléfono</label>
+        <select id="device">
+          <option value="infinix_smart_8" data-mult="1.04" data-dpi="560" data-fire="54%">Infinix Smart 8 (90 Hz)</option>
+          <option value="infinix_hot_40_pro" data-mult="1.02" data-dpi="600" data-fire="52%">Infinix Hot 40 Pro</option>
+          <option value="infinix_note_40" data-mult="1.01" data-dpi="620" data-fire="51%">Infinix Note 40</option>
+          <option value="infinix_gt_20_pro" data-mult="0.96" data-dpi="680" data-fire="48%">Infinix GT 20 Pro</option>
+          <option value="tecno_spark_20_pro" data-mult="1.03" data-dpi="580" data-fire="53%">TECNO Spark 20 Pro</option>
+          <option value="tecno_camon_30" data-mult="1.00" data-dpi="630" data-fire="50%">TECNO Camon 30</option>
+          <option value="tecno_pova_6" data-mult="1.00" data-dpi="620" data-fire="50%">TECNO Pova 6</option>
+          <option value="redmi_13c" data-mult="1.05" data-dpi="550" data-fire="55%">Redmi 13C</option>
+          <option value="redmi_note_13" data-mult="1.01" data-dpi="610" data-fire="51%">Redmi Note 13</option>
+          <option value="poco_x6_pro" data-mult="0.95" data-dpi="700" data-fire="47%">POCO X6 Pro</option>
+          <option value="xiaomi_14" data-mult="0.94" data-dpi="720" data-fire="46%">Xiaomi 14</option>
+          <option value="galaxy_a15" data-mult="1.04" data-dpi="560" data-fire="54%">Samsung Galaxy A15</option>
+          <option value="galaxy_a55" data-mult="0.99" data-dpi="640" data-fire="49%">Samsung Galaxy A55</option>
+          <option value="galaxy_s24_ultra" data-mult="0.93" data-dpi="740" data-fire="45%">Samsung Galaxy S24 Ultra</option>
+          <option value="moto_g54" data-mult="1.02" data-dpi="590" data-fire="52%">Motorola Moto G54</option>
+          <option value="moto_edge_50_fusion" data-mult="0.98" data-dpi="650" data-fire="49%">Motorola Moto Edge 50 Fusion</option>
+          <option value="realme_12_pro" data-mult="1.00" data-dpi="630" data-fire="50%">Realme 12 Pro</option>
+          <option value="oppo_reno_12" data-mult="0.99" data-dpi="640" data-fire="49%">OPPO Reno 12</option>
+          <option value="rog_phone_8" data-mult="0.92" data-dpi="760" data-fire="44%">ASUS ROG Phone 8</option>
+          <option value="iphone_13" data-mult="0.97" data-dpi="0" data-fire="48%">iPhone 13 (Referencia)</option>
+          <option value="iphone_15_pro" data-mult="0.94" data-dpi="0" data-fire="46%">iPhone 15 Pro (Referencia)</option>
+          <option value="iphone_16_pro" data-mult="0.92" data-dpi="0" data-fire="45%">iPhone 16 Pro (Referencia)</option>
+        </select>
+
+        <button class="btn-main" id="genBtn" type="button">Generar sensibilidad completa</button>
+
+        <div class="grid">
+          <div class="stat"><span>General</span><strong id="vGen">--</strong></div>
+          <div class="stat"><span>Punto rojo</span><strong id="vRed">--</strong></div>
+          <div class="stat"><span>Mira 2x</span><strong id="v2x">--</strong></div>
+          <div class="stat"><span>Mira 4x</span><strong id="v4x">--</strong></div>
+          <div class="stat"><span>Francotirador (AWM)</span><strong id="vSniper">--</strong></div>
+          <div class="stat"><span>Cámara / Libre</span><strong id="vCam">--</strong></div>
+          <div class="stat"><span>DPI sugerido</span><strong id="vDpi">--</strong></div>
+          <div class="stat"><span>Botón de disparo</span><strong id="vFire">--</strong></div>
+        </div>
+
+        <button class="btn-copy" id="copyBtn" type="button">Copiar configuración completa</button>
+        <div class="status" id="copyStatus"></div>
+      </div>
+
+      <div class="section">
+        <div class="head" style="margin-bottom:8px;">
+          <strong style="font-size:0.9rem;">Historial de configuraciones</strong>
+          <button class="btn-sec" id="clearHistBtn" type="button" style="padding:6px 10px;font-size:0.78rem;">Limpiar</button>
+        </div>
+        <div class="hist-list" id="histList"><div class="muted">Sin registros todavía.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MASTER_KEY = 'SASUKE7-MODZ-2026';
+    const AUTH_STORAGE = 'sasuke7_auth_ok';
+    const HIST_STORAGE = 'sasuke7_full_hist';
+    const clamp = (n) => Math.max(50, Math.min(200, Math.round(n)));
+
+    const keyInput = document.getElementById('keyInput');
+    const keyBadge = document.getElementById('keyBadge');
+    const keyStatus = document.getElementById('keyStatus');
+    const appBody = document.getElementById('appBody');
+    const histList = document.getElementById('histList');
+    const copyStatus = document.getElementById('copyStatus');
+    let lastConfig = null;
+
+    function setUnlocked(ok) {
+      if (ok) {
+        appBody.classList.remove('locked');
+        keyBadge.textContent = 'DESBLOQUEADA';
+        keyBadge.classList.add('ok');
+        keyStatus.className = 'status';
+        keyStatus.textContent = 'Key correcta. Acceso concedido.';
+      } else {
+        appBody.classList.add('locked');
+        keyBadge.textContent = 'BLOQUEADA';
+        keyBadge.classList.remove('ok');
+        keyStatus.className = 'status err';
+        keyStatus.textContent = 'Key incorrecta. Intenta de nuevo.';
+      }
+    }
+
+    function loadHistory() {
+      const items = JSON.parse(localStorage.getItem(HIST_STORAGE) || '[]');
+      if (!items.length) {
+        histList.innerHTML = '<div class="muted">Sin registros todavía.</div>';
+        return;
+      }
+      histList.innerHTML = items.map(it =>
+        `<div class="hist-item"><span>${it.model}</span><span>G ${it.gen} · R ${it.red} · 2x ${it.x2} · 4x ${it.x4} · AWM ${it.sniper} · ${it.dpi} · ${it.fire}</span></div>`
+      ).join('');
+    }
+
+    document.getElementById('unlockBtn').addEventListener('click', () => {
+      const val = keyInput.value.trim().toUpperCase();
+      if (val === MASTER_KEY) {
+        try { localStorage.setItem(AUTH_STORAGE, '1'); } catch (e) {}
+        setUnlocked(true);
+      } else {
+        setUnlocked(false);
+      }
+    });
+
+    document.getElementById('genBtn').addEventListener('click', () => {
+      const sel = document.getElementById('device');
+      const opt = sel.options[sel.selectedIndex];
+      const mult = parseFloat(opt.dataset.mult || '1');
+      const dpiRaw = opt.dataset.dpi || '0';
+      const fire = opt.dataset.fire || '50%';
+
+      const gen = clamp(184 * mult);
+      const red = clamp(178 * mult);
+      const x2 = clamp(170 * mult);
+      const x4 = clamp(162 * mult);
+      const sniper = clamp(128 * mult);
+      const cam = clamp(152 * mult);
+      const dpi = dpiRaw === '0' ? 'N/A (iOS)' : `${dpiRaw} DPI`;
+
+      document.getElementById('vGen').textContent = gen;
+      document.getElementById('vRed').textContent = red;
+      document.getElementById('v2x').textContent = x2;
+      document.getElementById('v4x').textContent = x4;
+      document.getElementById('vSniper').textContent = sniper;
+      document.getElementById('vCam').textContent = cam;
+      document.getElementById('vDpi').textContent = dpi;
+      document.getElementById('vFire').textContent = fire;
+
+      lastConfig = { model: opt.textContent, gen, red, x2, x4, sniper, cam, dpi, fire };
+
+      try {
+        const items = JSON.parse(localStorage.getItem(HIST_STORAGE) || '[]');
+        items.unshift(lastConfig);
+        localStorage.setItem(HIST_STORAGE, JSON.stringify(items.slice(0, 25)));
+      } catch (e) {}
+      loadHistory();
+      copyStatus.textContent = '';
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      if (!lastConfig) {
+        copyStatus.className = 'status err';
+        copyStatus.textContent = 'Primero genera una sensibilidad.';
+        return;
+      }
+      const txt = [
+        `𝐒𝐀𝐒𝐔𝐊𝐄𝟕_𝐌𝐎𝐃𝐙💀👾 - ${lastConfig.model}`,
+        `General: ${lastConfig.gen} | Punto rojo: ${lastConfig.red}`,
+        `Mira 2x: ${lastConfig.x2} | Mira 4x: ${lastConfig.x4}`,
+        `AWM: ${lastConfig.sniper} | Cámara: ${lastConfig.cam}`,
+        `DPI: ${lastConfig.dpi} | Botón: ${lastConfig.fire}`
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(txt);
+        copyStatus.className = 'status';
+        copyStatus.textContent = 'Configuración copiada.';
+      } catch (e) {
+        copyStatus.className = 'status err';
+        copyStatus.textContent = 'No se pudo copiar en este visor.';
+      }
+    });
+
+    document.getElementById('clearHistBtn').addEventListener('click', () => {
+      try { localStorage.removeItem(HIST_STORAGE); } catch (e) {}
+      loadHistory();
+    });
+
+    try {
+      if (localStorage.getItem(AUTH_STORAGE) === '1') {
+        keyInput.value = MASTER_KEY;
+        setUnlocked(true);
+      }
+    } catch (e) {}
+    loadHistory();
+  </script>
+</body>
+</html>
